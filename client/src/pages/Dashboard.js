@@ -1,80 +1,61 @@
-// client/src/pages/EmployerDashboard.js
+// client/src/pages/Dashboard.js
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-// Use the EmployerDashboard CSS which should have similar styles to Dashboard.css
-import './EmployerDashboard.css';
+import './Dashboard.css'; // Use the correct CSS for the candidate dashboard
 
-const EmployerDashboard = () => {
-  const { user } = useAuth(); // User object contains employer data
+const Dashboard = () => {
+  const { user } = useAuth(); // User object contains candidate data
 
-  // Check if essential company info is present for the employer's profile completion
-  const isEmployerProfileComplete = user?.companyAddress && user?.organization && user?.department;
+  // Check if essential candidate info is present
+  const isProfileComplete = user?.profile?.firstName && user?.profile?.lastName;
 
   return (
     <div className="container">
-      <div className="employer-dashboard"> {/* Use the specific class */}
-        {/* Title matching candidate dashboard */}
+      {/* Use the 'dashboard' class from Dashboard.css */}
+      <div className="dashboard"> 
         <h1>Welcome to Your Dashboard</h1>
-        {/* Display Employer's Login Email */}
-        <p className="dashboard-email">Email: {user?.email}</p>
+        {/* Use a generic class for the email, styled by Dashboard.css or index.css */}
+        <p>Email: {user?.email}</p>
 
-        {/* Use dashboard-cards which should be styled by EmployerDashboard.css */}
-        <div className="dashboard-cards">
+        {/* Use 'dashboard-grid' from Dashboard.css */}
+        <div className="dashboard-grid">
 
-          {/* Card for CANDIDATE Profile (as requested) */}
-          <div className="card dashboard-card">
-            <div className="card-indicator"></div>
+          {/* Card for Profile */}
+          {/* 'card' is globally styled in index.css */}
+          <div className="card"> 
             <div className="card-content">
               <h3>Profile</h3>
               <p>Manage your personal information and work experience</p>
-              {/* Links to the candidate profile page */}
               <Link to="/profile" className="btn btn-primary">
                 Edit Profile
               </Link>
             </div>
           </div>
 
-          {/* Card for CANDIDATE Resume (as requested) */}
-          <div className="card dashboard-card">
-            <div className="card-indicator"></div>
+          {/* Card for Resume */}
+          <div className="card">
             <div className="card-content">
               <h3>Resume</h3>
               <p>Upload and manage your resume documents</p>
-              {/* Links to the candidate resume page */}
               <Link to="/resume" className="btn btn-primary">
                 Manage Resume
               </Link>
             </div>
           </div>
 
-          {/* Card for EMPLOYER Profile */}
-          <div className="card dashboard-card">
-            <div className="card-indicator"></div>
-            <div className="card-content">
-              <h3>Employer Profile</h3>
-              <p>Manage your company details, projects, and sponsors.</p>
-              {/* Links to the employer profile page */}
-              <Link to="/employer/profile" className="btn btn-primary">
-                Manage Company Profile
-              </Link>
-            </div>
-          </div>
-
-          {/* Card for Profile Completion Status (checking EMPLOYER profile fields) */}
-          <div className="card dashboard-card profile-completion-card"> {/* Optional specific class */}
-            <div className="card-indicator"></div>
+          {/* Card for Profile Completion Status */}
+          <div className="card profile-completion-card">
             <div className="card-content">
                <h3>Profile Completion</h3>
-               {isEmployerProfileComplete ? (
-                 // Style should come from EmployerDashboard.css or general .status-complete
-                 <p className="status-complete">Profile information added</p>
+               {isProfileComplete ? (
+                 // Added inline styles as examples if Dashboard.css doesn't cover them
+                 <p className="status-complete" style={{color: '#155724', fontWeight: '500'}}>Profile information added</p>
                ) : (
-                 <p className="status-incomplete">Complete your profile to get started</p>
+                 <p className="status-incomplete" style={{color: '#721c24', fontWeight: '500'}}>Complete your profile to get started</p>
                )}
-               {/* Link to EMPLOYER profile if incomplete */}
-               {!isEmployerProfileComplete && (
-                 <Link to="/employer/profile" className="btn btn-secondary btn-complete-profile">
+               {!isProfileComplete && (
+                 <Link to="/profile" className="btn btn-secondary btn-complete-profile">
                    Complete Profile
                  </Link>
                )}
@@ -87,4 +68,4 @@ const EmployerDashboard = () => {
   );
 };
 
-export default EmployerDashboard;
+export default Dashboard;

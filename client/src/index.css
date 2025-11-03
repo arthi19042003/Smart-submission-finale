@@ -10,9 +10,9 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
+  
   /* --- UPDATED BACKGROUND --- */
-  background-color: #ffffff; /* Pure white background */
+  background-color: #f7f9fc; /* Light grey background */
   /* --- END MODIFICATION --- */
 
   color: #333;
@@ -32,12 +32,15 @@ code {
 .btn {
   padding: 10px 20px;
   border: none;
-  border-radius: 4px;
+  border-radius: 6px; /* Softer radius */
   cursor: pointer;
   font-size: 16px;
+  font-weight: 500;
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  text-decoration: none; /* Ensure links styled as buttons look right */
+  display: inline-block; /* Fix for link alignment */
 }
 
 .btn:hover {
@@ -50,13 +53,12 @@ code {
   box-shadow: none;
 }
 
-/* --- UPDATED BUTTON COLORS (FORCE OVERRIDE) --- */
-
+/* --- UPDATED BUTTON COLORS (Naukri Blue) --- */
 .btn-primary,
 button,
 input[type="submit"],
 input[type="button"] {
-  background-color: #652AAB !important; /* Purple */
+  background-color: #0056b3 !important; /* Naukri-style Blue */
   color: #fff !important;
   border: none !important;
 }
@@ -65,17 +67,17 @@ input[type="button"] {
 button:hover,
 input[type="submit"]:hover,
 input[type="button"]:hover {
-  background-color: #531f90 !important; /* Slightly darker hover */
+  background-color: #004a99 !important; /* Darker blue hover */
   color: #fff !important;
 }
 
 .btn-secondary {
-  background-color: #9b59b6 !important;
+  background-color: #6c757d !important; /* Standard grey */
   color: white !important;
 }
 
 .btn-secondary:hover {
-  background-color: #8747a4 !important;
+  background-color: #5a6268 !important;
 }
 
 .btn-danger {
@@ -86,6 +88,8 @@ input[type="button"]:hover {
 .btn-danger:hover {
   background-color: #c0392b !important;
 }
+/* --- END BUTTON MODIFICATION --- */
+
 
 .form-group {
   margin-bottom: 15px;
@@ -113,8 +117,8 @@ input[type="button"]:hover {
 .form-group textarea:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #652AAB;
-  box-shadow: 0 0 5px rgba(101, 42, 171, 0.3);
+  border-color: #0056b3; /* Blue focus */
+  box-shadow: 0 0 5px rgba(0, 86, 179, 0.3); /* Blue shadow */
 }
 
 .form-group textarea {
@@ -134,28 +138,25 @@ input[type="button"]:hover {
   margin-top: 5px;
 }
 
-/* --- CARD STYLE (Purple line removed) --- */
+/* --- NEW MODERN CARD STYLE (Replaces old .card) --- */
 .card {
-  background: rgba(255, 255, 255, 0.95);
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: #ffffff; /* Pure white cards */
+  padding: 25px; /* More padding */
+  border-radius: 12px; /* Softer, larger radius */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Modern, soft shadow */
   margin-bottom: 20px;
-  backdrop-filter: blur(3px);
-
-  /* Remove any purple border or pseudo-element */
-  border-top: none !important;
-  position: relative;
+  border: none; /* Remove border */
 }
 
+/* Remove purple line styles */
 .card::before {
   content: none !important;
 }
-
-/* Optional: Reduce top margin between heading and cards */
-.dashboard-cards {
-  margin-top: 10px !important;
+.card-indicator {
+  display: none !important;
 }
+/* --- END CARD MODIFICATION --- */
+
 
 .loading {
   text-align: center;
@@ -169,30 +170,22 @@ input[type="button"]:hover {
   .container {
     padding: 15px;
   }
-
   .btn {
     padding: 8px 16px;
     font-size: 14px;
   }
-
   .card {
     padding: 15px;
   }
-
   .form-group input,
   .form-group textarea,
   .form-group select {
-    font-size: 16px;
+    font-size: 16px; /* Better for mobile readability */
   }
 }
 
 @media (max-width: 480px) {
   .container {
     padding: 10px;
-  }
-
-  .btn {
-    width: 100%;
-    margin-bottom: 10px;
   }
 }

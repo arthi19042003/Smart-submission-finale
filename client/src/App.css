@@ -1,16 +1,38 @@
+/* client/src/App.css */
+
 .App {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+/* --- MAIN APP CONTENT (Dashboard, Profile) --- */
+.app-content {
+  flex-grow: 1;
+  padding: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* --- AUTH WRAPPER (Login, Register) --- */
+.auth-wrapper {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* --- AUTH CONTAINER (Login, Register Box) --- */
 .auth-container {
   max-width: 500px;
-  margin: 80px auto;
+  width: 100%;
+  margin: 0;
   padding: 40px;
-  background: rgba(255, 255, 255, 0.85);
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .auth-container h2 {
@@ -23,54 +45,36 @@
   margin-bottom: 20px;
 }
 
-.auth-container input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 0.95rem;
-  transition: all 0.3s ease;
-}
-
-.auth-container input:focus {
-  border-color: #9b59b6;
-  box-shadow: 0 0 8px rgba(155, 89, 182, 0.2);
-}
-
-
+/* --- NEW STYLE FOR THE BUTTON --- */
 .auth-container button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 10px;
-  border: none;
-  border-radius: 5px;
-  font-size: 1rem;
-  cursor: pointer;
+  width: 100%; /* Make button full-width */
+  padding-top: 12px;
+  padding-bottom: 12px;
+  margin-top: 10px; /* Space above button */
 }
-
-.auth-container button:disabled {
-  background-color: #bdc3c7;
-  cursor: not-allowed;
-}
+/* --- END NEW STYLE --- */
 
 .auth-container p {
   text-align: center;
   margin-top: 20px;
   color: #666;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
-.auth-container a {
-  color: #9b59b6;
+.auth-container p a {
+  color: #0056b3;
   text-decoration: none;
+  font-weight: 500;
   transition: color 0.3s;
 }
 
-.auth-container a:hover {
-  color: #8e44ad;
+.auth-container p a:hover {
+  color: #004a99;
   text-decoration: underline;
 }
 
-/* Success and Error Messages */
+/* --- MESSAGES --- */
 .success {
   background-color: #d4edda;
   color: #155724;
@@ -91,32 +95,15 @@
   font-size: 0.95rem;
 }
 
-/* Responsive Design for Auth Pages */
+/* --- RESPONSIVE --- */
 @media (max-width: 768px) {
   .auth-container {
-    margin: 40px auto;
     padding: 30px 20px;
-    max-width: 90%;
-  }
-
-  .auth-container h2 {
-    font-size: 24px;
-    margin-bottom: 20px;
   }
 }
 
 @media (max-width: 480px) {
   .auth-container {
-    margin: 20px auto;
     padding: 20px 15px;
-    max-width: 95%;
-  }
-
-  .auth-container h2 {
-    font-size: 20px;
-  }
-
-  .auth-container button {
-    padding: 10px;
   }
 }

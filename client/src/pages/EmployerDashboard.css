@@ -1,65 +1,59 @@
 /* client/src/pages/EmployerDashboard.css */
 
-/* Main container styles */
 .employer-dashboard {
   padding: 40px 20px;
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 2rem auto; /* Added top margin */
 }
 
-/* Heading styles */
+/* Make heading large and centered */
 .employer-dashboard h1 {
-  margin-bottom: 30px;
+  margin-bottom: 10px; /* Less space to subtext */
   color: #2c3e50;
-  font-weight: 600;
-  text-align: left;
-  font-size: 2rem;
+  font-weight: 700;
+  text-align: center; /* Center heading */
+  font-size: 2.5rem; /* Make it large */
 }
 
-/* Flex container for cards */
+/* Style for the <p> with email from EmployerDashboard.js */
+.dashboard-email {
+  text-align: center;
+  color: #7f8c8d;
+  margin-bottom: 40px; /* Space before cards */
+  font-size: 1.1rem;
+}
+
+/* Use Grid for cards */
 .dashboard-cards {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  /* Create a responsive grid that makes 3-4 columns if space allows */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 30px;
-  justify-content: flex-start;
   margin-top: 30px;
-  align-items: stretch;
 }
 
-/* Individual card styles */
+/* Card styles - most are in index.css */
 .dashboard-card {
-  background-color: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  border: 1px solid #e9ecef;
-  display: flex;
-  overflow: hidden;
+  /* All base styles are now in .card from index.css */
   transition: transform 0.3s, box-shadow 0.3s;
-  flex: 1 1 300px;
-  min-width: 280px;
-  max-width: 350px;
+  display: flex;
   flex-direction: column;
+  min-height: 200px; /* Give cards a consistent min-height */
 }
 
 .dashboard-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-}
-
-/* --- REMOVED PURPLE TOP BAR --- */
-.card-indicator {
-  display: none !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
 /* Card content area */
 .card-content {
-  padding: 25px 30px;
+  padding: 20px; /* Use padding from .card in index.css */
   flex-grow: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  height: 100%;
 }
 
 .card-content h3 {
@@ -73,17 +67,17 @@
   margin-bottom: 20px;
   color: #555;
   font-size: 0.95rem;
-  flex-grow: 1;
+  flex-grow: 1; /* This pushes the button to the bottom */
 }
 
 /* Status message styling */
 .card-content .status-complete {
-  color: #155724;
+  color: #155724; /* Bootstrap success green */
   font-weight: 500;
 }
 
 .card-content .status-incomplete {
-  color: #721c24;
+  color: #721c24; /* Bootstrap danger red */
   font-weight: 500;
 }
 
@@ -91,17 +85,8 @@
 .card-content .btn {
   display: inline-block;
   text-decoration: none;
-  margin-top: auto;
+  margin-top: auto; /* Pushes button to the bottom */
   padding: 8px 18px;
-}
-
-/* Disabled button style */
-.card-content .btn:disabled {
-  background-color: #bdc3c7;
-  border-color: #bdc3c7;
-  cursor: not-allowed;
-  opacity: 0.7;
-  color: #7f8c8d;
 }
 
 /* --- Responsive Styles --- */
@@ -109,51 +94,10 @@
   .employer-dashboard {
     padding: 30px 15px;
   }
-
   .employer-dashboard h1 {
     font-size: 1.75rem;
   }
-
   .dashboard-cards {
     gap: 20px;
-  }
-
-  .dashboard-card {
-    flex-basis: calc(50% - 10px);
-    max-width: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .dashboard-card {
-    flex-basis: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .employer-dashboard {
-    padding: 20px 10px;
-  }
-
-  .employer-dashboard h1 {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-  }
-
-  .card-content {
-    padding: 20px;
-  }
-
-  .card-content h3 {
-    font-size: 1.1rem;
-  }
-
-  .card-content p {
-    font-size: 0.9rem;
-  }
-
-  .card-content .btn {
-    padding: 7px 15px;
-    font-size: 0.9rem;
   }
 }

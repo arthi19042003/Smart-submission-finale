@@ -13,7 +13,7 @@
   margin-bottom: 20px;
   color: #333;
   font-size: 20px;
-  border-bottom: 2px solid #9b59b6;
+  border-bottom: 2px solid #007bff; /* Changed from purple to blue */
   padding-bottom: 5px;
 }
 
@@ -53,8 +53,8 @@
 
 
 .resume-item.active {
-  border-color: #27ae60;
-  background: #eafaf1;
+  border-color: #007bff; /* Changed from green to blue */
+  background: #e6f2ff; /* Light blue */
 }
 
 .resume-info h3 {
@@ -77,7 +77,7 @@
 
 .active-badge {
   display: inline-block;
-  background: #27ae60;
+  background: #007bff; /* Changed from green to blue */
   color: white;
   padding: 4px 10px;
   border-radius: 12px;
